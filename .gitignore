@@ -1,0 +1,35 @@
+﻿# AWS credentials and configuration
+.aws/
+aws_credentials
+credentials
+config
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*secret*
+*credential*
+*custom-header*
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+
+# Terraform sensitive state
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Python artifacts
+__pycache__/
+*.pyc
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
