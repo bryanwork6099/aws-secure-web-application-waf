@@ -1,0 +1,32 @@
+﻿[
+    {
+        "AlarmName": "WebSecurity-High-BlockedRequests",
+        "MetricName": "BlockedRequests",
+        "Namespace": "AWS/WAFV2",
+        "Period": 60,
+        "Threshold": 0.0,
+        "ComparisonOperator": "GreaterThanThreshold",
+        "Statistic": "Sum",
+        "EvaluationPeriods": 1
+    },
+    {
+        "AlarmName": "WebSecurity-SQLi-Detected",
+        "MetricName": "BlockedRequests",
+        "Namespace": "AWS/WAFV2",
+        "Period": 60,
+        "Threshold": 0.0,
+        "ComparisonOperator": "GreaterThanThreshold",
+        "Statistic": "Sum",
+        "EvaluationPeriods": 1
+    },
+    {
+        "AlarmName": "WebSecurity-XSS-Detected",
+        "MetricName": "BlockedRequests",
+        "Namespace": "AWS/WAFV2",
+        "Period": 60,
+        "Threshold": 0.0,
+        "ComparisonOperator": "GreaterThanThreshold",
+        "Statistic": "Sum",
+        "EvaluationPeriods": 1
+    }
+]

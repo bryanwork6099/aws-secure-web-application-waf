@@ -1,5 +1,43 @@
 # Architecture and Network Design
 
+## Architecture Diagram
+
+```mermaid
+flowchart TB
+    U["Internet Users"]
+    CF["Amazon CloudFront<br/>HTTPS Viewer Endpoint"]
+    WAF["AWS WAF<br/>Web ACL attached to CloudFront"]
+
+    U --> CF
+    WAF -. "Inspects requests at CloudFront edge" .-> CF
+
+    CF -->|"HTTP origin connection<br/>Custom verification header"| ALB
+
+    subgraph VPC["AWS VPC - 10.0.0.0/16"]
+        subgraph PUBLIC["Public Subnets - ap-southeast-1a and 1b"]
+            ALB["Internet-facing Application Load Balancer<br/>HTTP :80<br/>Default response: 403"]
+        end
+
+        subgraph PRIVATE["Private Subnets"]
+            TG["Application Target Group"]
+            EC2A["EC2 Instance A<br/>Nginx<br/>10.0.11.0/24"]
+            EC2B["EC2 Instance B<br/>Nginx<br/>10.0.12.0/24"]
+        end
+
+        ALB -->|"Verified requests"| TG
+        TG --> EC2A
+        TG --> EC2B
+    end
+
+    subgraph MON["Security Monitoring"]
+        LOG["Amazon CloudWatch Logs<br/>WAF request logs"]
+        CW["Amazon CloudWatch Alarms<br/>Blocked request metrics"]
+    end
+
+    WAF -.-> LOG
+    WAF -.-> CW
+```
+
 ## Request flow
 
 1. A client connects to the CloudFront distribution over HTTPS.

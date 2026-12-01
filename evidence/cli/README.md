@@ -1,9 +1,10 @@
-# CLI evidence
+### WAF and CloudWatch Monitoring Evidence
 
-Save sanitized PowerShell/AWS CLI outputs here. Prefer concise command output over full JSON dumps.
+| File | Description |
+|---|---|
+| `waf-rules-sanitized.json` | WAF Web ACL default action and configured rule priorities |
+| `waf-logging-sanitized.json` | WAF logging destination and redaction configuration |
+| `cloudwatch-alarms-sanitized.json` | CloudWatch alarm metric and threshold configurations |
+| `waf-log-retention.json` | CloudWatch WAF log group retention period (14 days) |
 
-Never save:
-- `aws configure` output or credential files
-- origin header values or JSON files containing the secret
-- unredacted WAF logs with personal IP addresses
-- access tokens, session credentials, or private keys
+These files document the WAF security controls and monitoring configuration. Sensitive identifiers and account-specific values should be reviewed and redacted before public release.

@@ -1,0 +1,28 @@
+﻿{
+    "Name": "web-security-waf-acl",
+    "DefaultAction": {
+        "Allow": {}
+    },
+    "Rules": [
+        {
+            "Name": "AWS-AWSManagedRulesCommonRuleSet",
+            "Priority": 0
+        },
+        {
+            "Name": "AWS-AWSManagedRulesSQLiRuleSet",
+            "Priority": 1
+        },
+        {
+            "Name": "AWS-AWSManagedRulesKnownBadInputsRuleSet",
+            "Priority": 2
+        },
+        {
+            "Name": "RateLimitPerIP",
+            "Priority": 3
+        },
+        {
+            "Name": "BlockListedIPs",
+            "Priority": 4
+        }
+    ]
+}

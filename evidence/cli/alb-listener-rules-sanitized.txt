@@ -1,0 +1,4 @@
+﻿Priority IsDefault Action         FixedResponseCode
+-------- --------- -------------- -----------------
+2        False     forward
+Default  True      fixed-response 403

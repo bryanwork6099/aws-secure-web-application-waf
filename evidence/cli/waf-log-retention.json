@@ -1,0 +1,6 @@
+﻿[
+    {
+        "LogGroupName": "aws-waf-logs-web-security",
+        "RetentionInDays": 14
+    }
+]
