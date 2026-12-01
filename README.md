@@ -216,7 +216,6 @@ AWS-Secure-Web-Application/
 ├── docs/
 │   ├── architecture.md
 │   ├── security-controls.md
-│   └── validation-and-evidence.md
 │
 ├── evidence/
 │   ├── cli/
@@ -257,7 +256,6 @@ Additional project documentation:
 
 - [Architecture and Network Design](docs/architecture.md)
 - [Security Controls](docs/security-controls.md)
-- [Validation and Evidence](docs/validation-and-evidence.md)
 - [CLI Evidence](evidence/cli/)
 - [Screenshot Evidence](evidence/screenshots/)
 
